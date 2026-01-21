@@ -34,6 +34,32 @@ public class Matriz {
         return new Dimension(datos.length, datos[0].length);
     }
     
+    public static Matriz multiplicarDosMatrices(Matriz a, Matriz b) throws DimensionesIncompatibles {
+        int filasA = a.getDimension().height;
+        int columnasA = a.getDimension().width;
+
+        int filasB = b.getDimension().height;
+        int columnasB = b.getDimension().width;
+
+        // Se puede multiplicar solo si columnasA == filasB
+        if (columnasA != filasB) {
+            throw new DimensionesIncompatibles("Las dimensiones de las matrices no hacen compatible la multiplicación.");
+        }
+
+        Matriz r = new Matriz(filasA, columnasB, false);
+
+        for (int fila = 0; fila < filasA; fila++) {
+            for (int col = 0; col < columnasB; col++) {
+                int suma = 0;
+                for (int k = 0; k < columnasA; k++) {
+                    suma += a.datos[k][fila] * b.datos[col][k];
+                }
+                r.datos[col][fila] = suma;
+            }
+        }
+        return r;
+    }
+    
     public static Matriz sumarDosMatrices(Matriz a, Matriz b) throws DimensionesIncompatibles { 
         if(! a.getDimension().equals(b.getDimension())) throw new DimensionesIncompatibles("La suma de matrices requiere matrices de las mismas dimensiones");        
         int i, j, filasA, columnasA; 
