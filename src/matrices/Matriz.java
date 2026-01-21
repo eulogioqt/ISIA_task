@@ -48,6 +48,20 @@ public class Matriz {
         return matrizResultante; 
     } 
 
+    public static Matriz traspuesta(Matriz a) {
+        int filasA = a.getDimension().height;
+        int columnasA = a.getDimension().width;
+
+        Matriz t = new Matriz(columnasA, filasA, false);
+
+        for (int fila = 0; fila < filasA; fila++) {
+            for (int col = 0; col < columnasA; col++) {
+                t.datos[fila][col] = a.datos[col][fila];
+            }
+        }
+        return t;
+    }
+    
     @Override
     public String toString(){
         String ret = "";
