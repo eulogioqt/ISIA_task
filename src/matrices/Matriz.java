@@ -26,6 +26,24 @@ public class Matriz {
                     datos[i][j] = rnd.nextInt(100);
         }
     }
+    
+    public Matriz(int[][] valores) {
+        int filas = valores.length;
+        int columnas = valores[0].length;
+
+        datos = new int[columnas][];
+        for (int c = 0; c < columnas; c++) {
+            datos[c] = new int[filas];
+            for (int f = 0; f < filas; f++) {
+                datos[c][f] = valores[f][c];
+            }
+        }
+    }
+
+    public int get(int fila, int columna) {
+        return datos[columna][fila];
+    }
+    
     public Matriz(Dimension d, boolean inicializarAleatorio){
         this(d.height, d.width, inicializarAleatorio);
     }
